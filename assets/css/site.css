@@ -117,7 +117,7 @@ button { font: inherit; color: inherit; }
 .side h4 { font: 600 .72rem var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 22px 0 8px; }
 .badge { display: inline-block; font: 700 .64rem var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); background: var(--accent-soft); border-radius: 4px; padding: 2px 6px; margin-bottom: 4px; }
 .contact-item { margin-bottom: 12px; }
-.contact-item .email { display: flex; align-items: center; gap: 6px; word-break: break-all; }
+.contact-item .email { display: flex; align-items: center; gap: 6px; overflow-wrap: anywhere; }
 .copy { border: 0; background: none; cursor: pointer; color: var(--faint); padding: 2px; border-radius: 4px; display: inline-flex; }
 .copy:hover { color: var(--accent); }
 .copy svg { width: 14px; height: 14px; }
