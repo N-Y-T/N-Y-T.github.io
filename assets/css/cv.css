@@ -1,0 +1,67 @@
+:root {
+  --text: #16191d; --muted: #4f5964; --faint: #7d8691; --line: #dde2e7; --accent: #0a6c8c; --gold: #c99400;
+  --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  --serif: "Source Serif 4", Georgia, serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: #eef1f3; color: var(--text); font: 400 10.5pt/1.5 var(--sans); -webkit-font-smoothing: antialiased; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.bar { position: sticky; top: 0; z-index: 5; display: flex; gap: 12px; align-items: center; justify-content: center; padding: 10px 16px; background: rgba(238, 241, 243, .9); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); font-size: 14px; }
+.bar .back { margin-right: auto; color: var(--muted); }
+.lang { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: #fff; }
+.lang button { border: 0; background: none; padding: 0 9px; height: 30px; cursor: pointer; font: 600 12px var(--sans); color: var(--faint); }
+.lang button[aria-pressed="true"] { background: #e3f3f8; color: var(--accent); }
+.printbtn { display: inline-flex; gap: 6px; align-items: center; border: 1px solid var(--accent); background: var(--accent); color: #fff; border-radius: 8px; height: 32px; padding: 0 12px; cursor: pointer; font: 500 13px var(--sans); }
+.printbtn svg { width: 15px; height: 15px; }
+.bar > * { flex: none; }
+.bar .spacer { flex: 1; }
+
+.page { width: 210mm; min-height: 297mm; margin: 24px auto 48px; background: #fff; padding: 16mm 17mm; box-shadow: 0 8px 30px rgba(16, 24, 40, .12); border-radius: 4px; }
+
+.cv-head { display: flex; justify-content: space-between; gap: 18px; align-items: flex-end; border-bottom: 2px solid var(--text); padding-bottom: 10px; }
+.cv-head h1 { font: 700 24pt/1.1 var(--serif); margin: 0; letter-spacing: -.01em; }
+.cv-head .hl { color: var(--muted); margin-top: 4px; font-size: 10.5pt; }
+.cv-head .ct { text-align: right; font-size: 9.5pt; line-height: 1.6; color: var(--muted); white-space: nowrap; }
+.cv-head .ct a { color: var(--text); }
+
+.cv-sec { margin-top: 14px; }
+.cv-sec h2 { font: 600 8.6pt var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--accent); margin: 0 0 6px; padding-bottom: 3px; border-bottom: 1px solid var(--line); }
+.cv-sec p { margin: 0 0 6px; }
+.entry { display: grid; grid-template-columns: 1fr auto; gap: 0 12px; margin-bottom: 8px; break-inside: avoid; }
+.entry .r { font-weight: 600; }
+.entry .r span { font-weight: 400; color: var(--muted); }
+.entry .d { color: var(--faint); font-size: 9.5pt; white-space: nowrap; font-variant-numeric: tabular-nums; text-align: right; }
+.entry ul { grid-column: 1 / -1; margin: 2px 0 0; padding-left: 16px; color: #2b3138; }
+.entry li { margin: 1px 0; }
+.entry .note { grid-column: 1 / -1; color: #2b3138; }
+.entry .lk { grid-column: 1 / -1; font-size: 9pt; }
+.pubs { margin: 0; padding-left: 18px; }
+.pubs li { margin-bottom: 6px; break-inside: avoid; }
+.pubs .ttl { font-weight: 600; }
+.pubs .v { color: var(--muted); font-style: italic; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 24px; }
+.sk { display: grid; grid-template-columns: 92px 1fr; gap: 3px 10px; font-size: 9.8pt; }
+.sk b { font-weight: 600; }
+.sk span { color: #2b3138; }
+.foot { margin-top: 16px; font-size: 8pt; color: var(--faint); text-align: right; }
+
+.toast { position: fixed; bottom: 24px; left: 50%; transform: translate(-50%, 20px); background: #16191d; color: #fff; padding: 8px 14px; border-radius: 8px; font-size: 13px; opacity: 0; transition: .2s; pointer-events: none; }
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+@media (max-width: 820px) {
+  .page { width: auto; min-height: 0; margin: 0; padding: 22px 18px; border-radius: 0; box-shadow: none; }
+  .cv-head { flex-direction: column; align-items: flex-start; }
+  .cv-head .ct { text-align: left; white-space: normal; }
+  .two { grid-template-columns: 1fr; }
+  .entry { grid-template-columns: 1fr; }
+  .entry .d { text-align: left; }
+}
+@page { size: A4; margin: 12mm 14mm; }
+@media print {
+  body { background: #fff; }
+  .bar, .toast { display: none !important; }
+  .page { width: auto; min-height: 0; margin: 0; padding: 0; box-shadow: none; }
+  a { color: inherit; }
+}

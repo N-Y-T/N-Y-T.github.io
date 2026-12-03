@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nursultan Yessenbek — AI, Kazakh NLP, LLM security</title>
+  <meta name="description" content="Nursultan Yessenbek — MSc student in Artificial Intelligence at Qazaq AI Research University (Astana) and Lead Specialist at KMG Engineering. Kazakh and code-switched NLP, LLM evaluation, prompt injection and access control, data analytics.">
+  <meta name="author" content="Nursultan Yessenbek">
+  <link rel="canonical" href="https://n-y-t.github.io/">
+  <link rel="alternate" hreflang="en" href="https://n-y-t.github.io/?lang=en">
+  <link rel="alternate" hreflang="ru" href="https://n-y-t.github.io/?lang=ru">
+  <link rel="alternate" hreflang="kk" href="https://n-y-t.github.io/?lang=kk">
+  <meta name="theme-color" content="#fbfbf9" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0d1117" media="(prefers-color-scheme: dark)">
+
+  <meta property="og:type" content="profile">
+  <meta property="og:url" content="https://n-y-t.github.io/">
+  <meta property="og:title" content="Nursultan Yessenbek">
+  <meta property="og:description" content="MSc student in AI at QAIRU, Astana. Kazakh NLP, LLM security, data analytics.">
+  <meta property="og:image" content="https://n-y-t.github.io/assets/img/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="profile:first_name" content="Nursultan">
+  <meta property="profile:last_name" content="Yessenbek">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap">
+  <link rel="stylesheet" href="assets/css/site.css">
+
+  <script>
+    /* тема ставится до отрисовки, чтобы не мигало */
+    (function () {
+      var t = null; try { t = localStorage.getItem("theme"); } catch (e) {}
+      if (!t) t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Nursultan Yessenbek",
+    "alternateName": ["Нурсултан Есенбек", "Нұрсұлтан Есенбек"],
+    "url": "https://n-y-t.github.io/",
+    "email": "mailto:nursultan.yessenbek@qairu.edu.kz",
+    "jobTitle": "Lead Specialist",
+    "worksFor": { "@type": "Organization", "name": "KMG Engineering" },
+    "affiliation": { "@type": "CollegeOrUniversity", "name": "Qazaq AI Research University" },
+    "alumniOf": { "@type": "CollegeOrUniversity", "name": "Astana IT University" },
+    "address": { "@type": "PostalAddress", "addressLocality": "Astana", "addressCountry": "KZ" },
+    "knowsAbout": ["Natural language processing", "Kazakh language", "Code-switching", "LLM evaluation", "Prompt injection", "Access control", "Business intelligence", "HR analytics"],
+    "knowsLanguage": ["kk", "ru", "en"],
+    "sameAs": ["https://github.com/N-Y-T", "https://www.linkedin.com/in/nyn01"]
+  }
+  </script>
+  <script src="assets/js/data.js" defer></script>
+  <script src="assets/js/common.js" defer></script>
+  <script src="assets/js/map.js" defer></script>
+  <script src="assets/js/app.js" defer></script>
+  <script src="assets/js/bg.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#content" data-i18n="skip">Skip to content</a>
+  <canvas id="bg" aria-hidden="true"></canvas>
+
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="#about" data-t="name">Nursultan Yessenbek</a>
+      <nav class="nav" aria-label="Sections">
+        <a href="#about" data-i18n="about">About</a>
+        <a href="#research" data-i18n="research">Research</a>
+        <a href="#projects" data-i18n="projects">Projects</a>
+        <a href="#publications" data-i18n="pubs">Publications</a>
+        <a href="#experience" data-i18n="experience">Experience</a>
+        <a href="cv.html" data-i18n="cv" class="cv-link">CV</a>
+      </nav>
+      <div class="tools">
+        <button class="iconbtn" id="openPal" type="button" aria-label="Search" data-i18n-aria="search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        </button>
+        <div class="lang" role="group" aria-label="Language">
+          <button type="button" data-lang="en" aria-pressed="false">EN</button>
+          <button type="button" data-lang="ru" aria-pressed="false">RU</button>
+          <button type="button" data-lang="kk" aria-pressed="false">ҚАЗ</button>
+        </div>
+        <button class="iconbtn" id="themeBtn" type="button" aria-label="Switch theme" data-i18n-aria="themeToggle">
+          <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="content">
+    <div class="wrap">
+      <!-- ABOUT -->
+      <section class="hero" id="about">
+        <aside class="side">
+          <div class="photo" id="photo"></div>
+          <div class="side-rest">
+            <h4 data-i18n="contact">Contact</h4>
+            <div id="contacts"></div>
+            <div class="side-extra">
+              <h4 data-i18n="career">Career</h4>
+              <ul class="timeline" id="careerShort"></ul>
+              <h4 data-i18n="education">Education</h4>
+              <ul class="timeline" id="eduShort"></ul>
+            </div>
+          </div>
+        </aside>
+
+        <div class="main-col">
+          <div class="who">
+            <div class="mob-av photo" id="mobAv" aria-hidden="true"></div>
+            <div>
+              <h1 data-t="name">Nursultan Yessenbek</h1>
+              <p class="headline" id="headline"></p>
+            </div>
+          </div>
+          <div id="bio">
+            <noscript>
+              <p>I'm an MSc student in Artificial Intelligence at Qazaq AI Research University (QAIRU) in Astana and a Lead Specialist at KMG Engineering. I study how language models cope with Kazakh as people actually write it — typed on a Russian keyboard and mixed with Russian — and how to keep LLM agents within their permissions under prompt injection.</p>
+              <p>Contact: nursultan.yessenbek@qairu.edu.kz · <a href="https://github.com/N-Y-T">GitHub</a> · <a href="https://www.linkedin.com/in/nyn01">LinkedIn</a> · <a href="cv.html">CV</a></p>
+            </noscript>
+          </div>
+          <div class="chips" id="interests" aria-label="Research interests"></div>
+          <div class="links-row" id="links"></div>
+
+          <div class="box open-box" id="openBox"></div>
+
+          <div class="news-head">
+            <h2 data-i18n="news">Latest news</h2>
+            <button class="linkish" id="newsToggle" type="button"></button>
+          </div>
+          <ul class="news" id="news"></ul>
+        </div>
+      </section>
+
+      <!-- RESULTS -->
+      <section class="block" id="results">
+        <div class="sec-head"><h2 data-i18n="stats">Selected results</h2></div>
+        <div class="stats" id="stats"></div>
+      </section>
+
+      <!-- RESEARCH MAP -->
+      <section class="block" id="research">
+        <div class="sec-head">
+          <h2 data-i18n="mapTitle">Research map</h2>
+          <p id="mapSub"></p>
+          <span class="spacer"></span>
+          <div class="filters" role="group" aria-label="Filter" id="filters">
+            <button type="button" data-f="all" aria-pressed="true" data-i18n="fAll">All</button>
+            <button type="button" data-f="paper" aria-pressed="false" data-i18n="fPaper">Papers</button>
+            <button type="button" data-f="project" aria-pressed="false" data-i18n="fProject">Projects</button>
+            <button type="button" data-f="work" aria-pressed="false" data-i18n="fWork">Industry</button>
+          </div>
+        </div>
+        <div class="rmap" id="rmap"></div>
+      </section>
+
+      <!-- PROJECTS -->
+      <section class="block" id="projects">
+        <div class="sec-head"><h2 data-i18n="selProjects">Selected projects</h2></div>
+        <div class="cards" id="cards"></div>
+      </section>
+
+      <!-- PUBLICATIONS -->
+      <section class="block" id="publications">
+        <div class="sec-head"><h2 data-i18n="pubsTitle">Publications &amp; reports</h2></div>
+        <ol class="pubs" id="pubs"></ol>
+      </section>
+
+      <!-- EXPERIENCE -->
+      <section class="block" id="experience">
+        <div class="sec-head"><h2 data-i18n="expTitle">Experience</h2></div>
+        <div class="exp-grid">
+          <ol class="jobs" id="jobs"></ol>
+          <div>
+            <h3 class="side-h" data-i18n="education">Education</h3>
+            <ul class="edu" id="edu"></ul>
+            <h3 class="side-h" data-i18n="certs">Certificates</h3>
+            <ul class="certs" id="certs"></ul>
+            <h3 class="side-h" data-i18n="skills">Skills</h3>
+            <div class="skills" id="skills"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- REPOS -->
+      <section class="block" id="repos">
+        <div class="sec-head">
+          <h2 data-i18n="repos">Live from GitHub</h2>
+          <p data-i18n="reposSub">Most recently updated public repositories</p>
+        </div>
+        <div class="repos" id="repoList"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <span>© <span id="year">2026</span> <span data-t="name">Nursultan Yessenbek</span></span>
+      <span class="sp"></span>
+      <span><span data-i18n="lastUpdated">Last updated</span> <time id="updated"></time></span>
+      <a href="https://github.com/N-Y-T/N-Y-T.github.io">source</a>
+    </div>
+  </footer>
+
+  <div class="pal-back" id="palBack"></div>
+  <div class="pal" id="pal" role="dialog" aria-modal="true" aria-label="Search">
+    <input id="palInput" type="text" autocomplete="off" spellcheck="false">
+    <ul id="palList" role="listbox"></ul>
+    <div class="foot"><span id="kbdHint">Ctrl K</span><span>↑↓</span><span>Enter ↵</span><span>Esc</span></div>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
